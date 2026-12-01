@@ -1,0 +1,2 @@
+[env]
+CRITERION_HOME = { value = "rust/reports", relative = true, force = true }

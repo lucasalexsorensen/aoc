@@ -1,5 +1,7 @@
 data/
 test-data/
+rust/reports/
+.DS_Store
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
