@@ -1,5 +1,3 @@
-use std::cmp::Reverse;
-
 use anyhow::Result;
 use itertools::Itertools;
 use utils::day_input;
@@ -32,5 +30,3 @@ fn solve(ctr: &Counter, p1: bool) -> usize {
         .take(3)
         .product()
 }
-
-fn part_two() {}
