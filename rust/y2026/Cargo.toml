@@ -1,0 +1,12 @@
+[package]
+name = "y2026"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+test = ["utils/test"]
+
+[dependencies]
+utils = { path = "../utils" }
+anyhow = { workspace = true }
+itertools = { workspace = true }
