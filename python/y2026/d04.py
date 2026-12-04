@@ -25,21 +25,26 @@ print("p1", sum(solve(b) for b in barcodes))
 
 
 # PART 2:
-# Start by ruling out all illegal sequence lengths
+# Start by ruling out all illegal sequence lengths. This can be done pretty efficiently by shifting and comparing bitsets
 # Then, from the full list of legal sequence lengths, we need to pick the smallest sequence length whose multiples also are valid
 gigacode = "".join(barcodes)
 L = len(gigacode)
 
-illegal = set()
-chars = [(i, char) for i, char in enumerate(gigacode) if char != "?"]
-for (i, a), (j, b) in combinations(chars, 2):
-    if a != b:
-        illegal.add(j - i)
+masks = defaultdict(int)
+for i, c in enumerate(gigacode):
+    if c == "?":
+        continue
+    masks[c] |= 1 << i
+known = sum(masks.values())
 
 
-legal = set(range(L)) - illegal - {0}
+def is_legal(d: int):
+    return not any((m >> d) & (known ^ m) for m in masks.values())
+
+
+legal = {d for d in range(1, L + 1) if is_legal(d)}
 D = max(legal)
 for d in sorted(legal):
-    if all((d * i) in legal for i in range(1, ceil(D / d))):
+    if all(k in legal for k in range(d, L, d)):
         print("p2", d)
         break
