@@ -1,6 +1,5 @@
 from collections import defaultdict
-from itertools import combinations, cycle, product
-from math import ceil
+from itertools import cycle, product
 
 from utils import file_path
 
