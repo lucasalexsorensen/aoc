@@ -6,6 +6,9 @@ edition = "2024"
 [features]
 test = ["utils/test"]
 
+[lints]
+workspace = true
+
 [dependencies]
 utils = { path = "../utils" }
 anyhow = { workspace = true }
