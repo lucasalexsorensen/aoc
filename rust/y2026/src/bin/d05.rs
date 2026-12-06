@@ -1,6 +1,6 @@
 use anyhow::Result;
 use itertools::{Itertools, iproduct};
-use rustc_hash::FxHashSet;
+use rustc_hash::{FxBuildHasher, FxHashSet};
 use std::collections::VecDeque;
 use utils::day_input;
 

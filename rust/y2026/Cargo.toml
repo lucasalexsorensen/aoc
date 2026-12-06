@@ -21,3 +21,7 @@ criterion = { workspace = true }
 [[bench]]
 name = "d01"
 harness = false
+
+[[bench]]
+name = "d05"
+harness = false
