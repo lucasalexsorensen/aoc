@@ -39,7 +39,6 @@ for i, line in enumerate(lines):
             M[i, b] -= 0.5
             R[i] = (0, 0)
 
-
 N = len(nodes)
 V, *_ = np.linalg.lstsq(M[:, :N], R, rcond=None)
 print("p1", V[nodes["SHOVEL"]])
