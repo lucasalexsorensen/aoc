@@ -1,9 +1,9 @@
 from collections import defaultdict
 from itertools import cycle, product
 
-from utils import file_path
+from utils import day_input
 
-barcodes = file_path(year=2026, day=4).read_text().splitlines()
+barcodes = day_input(year=2026, day=4).splitlines()
 
 
 # PART 1:

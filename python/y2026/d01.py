@@ -1,9 +1,9 @@
 from collections import Counter
 from math import prod
 
-from utils import file_path
+from utils import day_input
 
-nums = Counter(file_path(year=2026, day=1).read_text().splitlines())
+nums = Counter(day_input(year=2026, day=1).splitlines())
 
 
 def result(p1: bool):

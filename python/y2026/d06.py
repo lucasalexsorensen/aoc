@@ -1,9 +1,9 @@
 from collections import defaultdict, deque
 
-from utils import file_path
+from utils import day_input
 
 graph = defaultdict(set)
-for line in file_path(year=2026, day=6).read_text().splitlines():
+for line in day_input(year=2026, day=6).splitlines():
     label, adjs = line.split("-")
     for adj in adjs.split(","):
         graph[label].add(adj)

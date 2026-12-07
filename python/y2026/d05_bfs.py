@@ -2,7 +2,7 @@ from collections import deque
 from functools import partial
 from itertools import product
 
-from utils import file_path
+from utils import day_input
 
 
 # PART 1 STRATEGY:
@@ -24,7 +24,7 @@ def fn(acc: int, btn: str) -> int:
             return int(f"{acc}{btn[1]}")
 
 
-buttons = [partial(fn, btn=b) for b in file_path(year=2026, day=5).read_text().split()]
+buttons = [partial(fn, btn=b) for b in day_input(year=2026, day=5).split()]
 print("p1", sum(set(b3(b2(b1(0))) for b1, b2, b3 in product(buttons, repeat=3))))
 
 # PART 2 STRATEGY:

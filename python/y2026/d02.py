@@ -1,7 +1,7 @@
 from collections import Counter
 from itertools import pairwise, permutations
 
-from utils import file_path
+from utils import day_input
 
 sequence = "roygbv"
 
@@ -16,7 +16,7 @@ def d(a: str, b: str) -> int:
 dist = {a: {b: d(a, b) for b in sequence} for a in sequence}
 
 
-program = file_path(year=2026, day=2).read_text()
+program = day_input(year=2026, day=2)
 
 
 def cost(p: str):

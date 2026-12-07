@@ -4,18 +4,15 @@ from math import ceil, sqrt
 
 from ortools.sat.python import cp_model
 
-from utils import file_path
+from utils import day_input
 
 neighbors = {
     int(line.split("-")[0]): set(int(nb) for nb in line.split("-")[1].split(","))
-    for line in file_path(year=2026, day=6).read_text().splitlines()
+    for line in day_input(year=2026, day=6).splitlines()
 }
 labels = neighbors.keys() | set.union(*neighbors.values())
 N = len(labels)
 S = ceil(sqrt(N))
-
-print(Counter(map(len, neighbors.values())))
-sys.exit(0)
 
 model = cp_model.CpModel()
 

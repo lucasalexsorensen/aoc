@@ -1,6 +1,6 @@
 from itertools import combinations
 
-from utils import file_path
+from utils import day_input
 
 # PART ONE STRATEGY
 # First, we scan all the lines for segments
@@ -10,7 +10,7 @@ from utils import file_path
 # Now, in a second pass:
 #   Loop through each scanned line segment and compute L.
 #   Look at the scanned line segments L rows down. If the scanned segments at this row contains the same segment, we have a match
-lines = file_path(year=2026, day=3).read_text().splitlines()
+lines = day_input(year=2026, day=3).splitlines()
 segments = {
     r: set(combinations((c for c, char in enumerate(line) if char == "#"), 2))
     for r, line in enumerate(lines)
