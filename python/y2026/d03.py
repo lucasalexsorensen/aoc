@@ -33,7 +33,7 @@ points = {
     if char == "#"
 }
 p2 = 0
-seen = set()
+
 for a, b in combinations(sorted(points, key=lambda p: (p.imag, p.real)), 2):
     if a.real < b.real:
         vec = b - a

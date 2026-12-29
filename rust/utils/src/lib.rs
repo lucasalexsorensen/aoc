@@ -1,21 +1,6 @@
-#[cfg(feature = "test")]
-#[macro_export]
-macro_rules! day_input {
-    ($year:literal, $day:literal) => {
-        include_str!(concat!(
-            "../../../../test-data/y",
-            $year,
-            "/d",
-            $day,
-            ".txt"
-        ))
-    };
-}
+pub mod grid;
+pub mod macros;
+pub mod point;
 
-#[cfg(not(feature = "test"))]
-#[macro_export]
-macro_rules! day_input {
-    ($year:literal, $day:literal) => {
-        include_str!(concat!("../../../../data/y", $year, "/d", $day, ".txt"))
-    };
-}
+pub use grid::Grid;
+pub use point::Point;

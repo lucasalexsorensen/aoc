@@ -1,4 +1,3 @@
-from collections import Counter
 from itertools import pairwise, permutations
 
 from utils import day_input
@@ -26,14 +25,12 @@ def cost(p: str):
 print("p1", cost(program))
 
 
-ctr = Counter(program)
-
 print(
     "p2",
     max(
         cost("".join(sorted(program, key=lambda k: o.index(k))))
         for o in permutations(
-            ctr,
+            sequence,
         )
     ),
 )

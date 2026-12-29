@@ -3,7 +3,7 @@ resolver = "3"
 members = ["utils", "y2025", "y2026"]
 
 [workspace.lints.clippy]
-pedantic = { level = "warn", priority = -1 }
+all = { level = "warn", priority = -1 }
 
 [workspace.dependencies]
 anyhow = "1.0"
